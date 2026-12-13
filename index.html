@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calculate and save student grades across all subjects."
+    />
+    <title>Student Gradebook</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <div class="brand-mark" aria-hidden="true">✳</div>
+        <p class="eyebrow">A LITTLE PROGRESS, EVERY DAY</p>
+        <h1>Student gradebook</h1>
+        <p class="intro">Keep student details and subject grades together.</p>
+      </header>
+
+      <section class="card entry-card" aria-labelledby="student-title">
+        <div class="section-heading">
+          <span class="step" aria-hidden="true">01</span>
+          <div>
+            <h2 id="student-title">Student information</h2>
+            <p>Fill in the student details and scores for at least 9 subjects.</p>
+          </div>
+        </div>
+
+        <form id="grade-form" novalidate>
+          <fieldset class="student-fields">
+            <legend class="visually-hidden">Student details</legend>
+            <div class="field field-name">
+              <label for="student-name">Full name</label>
+              <input id="student-name" name="studentName" type="text" autocomplete="name" required />
+            </div>
+            <div class="field field-age">
+              <label for="student-age">Age</label>
+              <input id="student-age" name="age" type="number" min="1" max="120" step="1" inputmode="numeric" required />
+            </div>
+            <div class="field">
+              <label for="student-class">Class</label>
+              <input id="student-class" name="studentClass" type="text" required />
+            </div>
+            <div class="field">
+              <label for="matric-number">Matric number</label>
+              <input id="matric-number" name="matricNumber" type="text" required />
+            </div>
+          </fieldset>
+
+          <div class="subject-heading">
+            <div>
+              <h3>Subjects and scores</h3>
+              <p>Enter a score from 0 to 100 for each subject.</p>
+            </div>
+            <span class="subject-count" id="subject-count" aria-live="polite"></span>
+          </div>
+          <div id="subjects-list" class="subjects-list"></div>
+          <button class="button button-add" id="add-subject" type="button">
+            <span aria-hidden="true">＋</span> Add a subject
+          </button>
+
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Calculate and save student</button>
+            <button class="button button-secondary" id="clear-button" type="reset">Clear form</button>
+          </div>
+        </form>
+
+        <div id="result" class="result" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+        <p id="storage-status" class="storage-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card saved-card" aria-labelledby="saved-title">
+        <div class="section-heading">
+          <span class="step" aria-hidden="true">02</span>
+          <div>
+            <h2 id="saved-title">Saved students</h2>
+            <p>Records stay in this browser on this device.</p>
+          </div>
+        </div>
+        <div id="student-records" class="student-records"></div>
+      </section>
+
+      <section class="card scale-card" aria-labelledby="scale-title">
+        <div class="section-heading">
+          <span class="step" aria-hidden="true">03</span>
+          <div>
+            <h2 id="scale-title">Grade boundaries</h2>
+            <p>Standard grading scale</p>
+          </div>
+        </div>
+        <div class="grade-scale">
+          <span><b class="grade grade-a">A</b><span>90–100</span></span>
+          <span><b class="grade grade-b">B</b><span>80–&lt;90</span></span>
+          <span><b class="grade grade-c">C</b><span>70–&lt;80</span></span>
+          <span><b class="grade grade-d">D</b><span>60–&lt;70</span></span>
+          <span><b class="grade grade-f">F</b><span>0–&lt;60</span></span>
+        </div>
+        <p class="scale-note">Your school may use a different grading scale.</p>
+      </section>
+
+      <footer>Made for thoughtful teaching and steady progress.</footer>
+    </main>
+  </body>
+</html>
